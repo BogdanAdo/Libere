@@ -28,7 +28,7 @@ create table if not exists public.holiday_periods (
 );
 create table if not exists public.settings (
   id integer primary key check (id=1),
-  rotation_anchor_date date not null default date '2026-01-01',
+  rotation_anchor_date date not null default date '2026-12-11',
   rotation_anchor_shift text not null default 'Zi' check (rotation_anchor_shift in ('Zi','Noapte'))
 );
 insert into public.settings(id) values(1) on conflict(id) do nothing;
