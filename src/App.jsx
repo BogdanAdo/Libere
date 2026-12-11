@@ -27,7 +27,7 @@ function App(){
   const adminEmail=(import.meta.env.VITE_ADMIN_EMAIL||"").toLowerCase();
 
   useEffect(()=>{ if(!configured)return; supabase.auth.getSession().then(({data})=>setSession(data.session)); const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s)); return ()=>subscription.unsubscribe(); },[]);
-  useEffect(()=>{ loadData(); },[session, holidayYear]);
+  useEffect(()=>{ if(!configured)return; loadData(); },[session, holidayYear]);
   async function loadData(){
     setBusy(true);
     const [e,a,h,r]=await Promise.all([
